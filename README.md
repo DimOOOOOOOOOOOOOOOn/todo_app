@@ -1,16 +1,119 @@
-# todo_app
+# TODO Manager — Flutter app
 
-A new Flutter project.
+Практична робота 10 (Частина 1)  
+**Дисципліна:** Програмування для мобільних платформ  
+**Тема:** Робота з мережею та REST API  
 
-## Getting Started
+## Опис проєкту
 
-This project is a starting point for a Flutter application.
+TODO Manager — це мобільний застосунок на Flutter для керування списком задач, згрупованих за користувачами.  
+Проєкт демонструє роботу з HTTP-запитами, JSON-моделями, CRUD-операціями, фільтрацією, пошуком та обробкою помилок.
 
-A few resources to get you started if this is your first Flutter project:
+У якості джерела даних використовується API:
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- `https://jsonplaceholder.typicode.com/todos`
+- `https://jsonplaceholder.typicode.com/users`
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+У проєкті реалізовано інтерфейс для:
+- перегляду списку задач;
+- фільтрації за статусом;
+- вибору задач конкретного користувача;
+- створення, редагування та видалення задач;
+- пошуку по назві;
+- перегляду статистики виконання.
+
+---
+
+## Функціонал
+
+### 1. Список задач
+- відображення всіх TODO items;
+- чекбокс для зміни статусу `completed`;
+- фільтри:
+  - `All`
+  - `Completed`
+  - `Pending`
+
+### 2. Задачі користувача
+- завантаження списку користувачів;
+- вибір користувача;
+- показ задач конкретного користувача;
+- статистика:
+  - `total`
+  - `completed`
+  - `pending`
+
+### 3. Створення задачі
+- поля:
+  - `title`
+  - `userId`
+  - `completed`
+- dropdown для вибору користувача;
+- значення `completed = false` за замовчуванням.
+
+### 4. Редагування задачі
+- зміна `title`;
+- перемикання статусу `completed`.
+
+### 5. Видалення задачі
+- видалення задачі зі списку;
+- підтримка gesture `swipe-to-delete`;
+- undo snackbar протягом 3 секунд.
+
+---
+
+## Додаткові можливості
+- progress bar для відображення відсотка виконання;
+- групування задач за користувачем або датою;
+- локальний пошук по `title`.
+
+---
+
+## Технічні вимоги
+
+Проєкт відповідає вимогам практичної роботи:
+
+- використання HTTP-клієнта (`http` або `dio`);
+- парсинг JSON через моделі з `fromJson` / `toJson`;
+- обробка помилок мережі;
+- використання `ListView` / `GridView`;
+- використання `FutureBuilder`;
+- показ `CircularProgressIndicator` під час завантаження;
+- відображення помилок та кнопка повторної спроби;
+- реалізація CRUD:
+  - `GET`
+  - `POST`
+  - `PUT`
+  - `PATCH`
+  - `DELETE`
+
+---
+
+## Стек технологій
+
+- **Flutter**
+- **Dart**
+- **HTTP / REST API**
+- **JSON**
+- **State management:** [вкажи свій варіант, якщо використовував]
+- **Material UI**
+
+---
+
+## Структура проєкту
+
+```bash
+lib/
+├── main.dart
+├── models/
+│   ├── todo.dart
+│   └── user.dart
+├── services/
+│   └── api_service.dart
+├── screens/
+│   ├── list_screen.dart
+│   ├── detail_screen.dart
+│   └── create_edit_screen.dart
+└── widgets/
+    ├── item_card.dart
+    └── error_widget.dart
